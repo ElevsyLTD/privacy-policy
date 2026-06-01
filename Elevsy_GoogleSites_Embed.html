@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Elevsy Ltd — Policies</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;min-height:100vh;background:#040301;}
+body{color:#F5E9C8;font-family:'Montserrat',sans-serif;font-weight:400;line-height:1.75;overflow-x:hidden;}
+
+/* TABS */
+.tabs{display:flex;background:#0D0B07;border-bottom:1px solid #2A2418;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
+.tab-btn{flex:1;min-width:100px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#C4AA78;background:transparent;border:none;border-bottom:2px solid transparent;padding:18px 10px;cursor:pointer;transition:all 0.2s;}
+.tab-btn:hover{color:#D4A017;}
+.tab-btn.active{color:#D4A017;border-bottom:2px solid #D4A017;background:rgba(200,136,10,0.04);}
+
+/* SECTIONS */
+.section{display:none;padding:50px 40px;max-width:800px;margin:0 auto;}
+.section.active{display:block;animation:fadeUp 0.25s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO STRIP */
+.hero-strip{background:linear-gradient(135deg,#1A1710 0%,#111007 50%,#0D0B07 100%);border-bottom:1px solid #2A2418;padding:40px 40px 36px;text-align:center;position:relative;overflow:hidden;}
+.hero-strip::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#C8880A,#FFE87A,#C8880A,transparent);}
+.hero-strip::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(200,136,10,0.06) 0%,transparent 60%);pointer-events:none;}
+.brand-name{font-family:'Cinzel',serif;font-size:clamp(24px,5vw,42px);font-weight:700;letter-spacing:8px;background:linear-gradient(135deg,#FFF4B0 0%,#E8C040 20%,#F5D860 35%,#C89018 50%,#F0CC40 65%,#A86C10 82%,#D4A030 92%,#8A5808 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;}
+.brand-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(13px,2vw,16px);font-style:italic;color:#C4AA78;letter-spacing:2px;}
+
+/* SECTION HEADING */
+.sec-tag{font-family:'Cinzel',serif;font-size:9px;letter-spacing:5px;color:#C8880A;text-transform:uppercase;display:block;margin-bottom:8px;}
+.sec-title{font-family:'Cinzel',serif;font-size:clamp(18px,3vw,28px);font-weight:600;background:linear-gradient(180deg,#FFF4B0 0%,#D4A020 40%,#8C5C0C 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;margin-bottom:6px;}
+.sec-intro{font-family:'Cormorant Garamond',serif;font-size:16px;color:#C4AA78;font-style:italic;margin-bottom:36px;line-height:1.7;}
+
+/* DIVIDER */
+.gold-line{width:100%;height:1px;background:linear-gradient(90deg,transparent,#C8880A,#FFE87A,#C8880A,transparent);margin:32px 0;}
+
+/* CARD */
+.card{background:linear-gradient(145deg,#1A1710 0%,#111007 60%,#0D0B07 100%);border:1px solid #2A2418;border-radius:10px;padding:26px 28px;margin-bottom:16px;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(200,136,10,0.5),transparent);}
+.card-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:#C8880A;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.card-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(200,136,10,0.3),transparent);}
+.card p{font-size:13.5px;color:#C4AA78;line-height:1.85;}
+.card ul{padding-left:16px;font-size:13.5px;color:#C4AA78;line-height:2.1;margin-top:10px;}
+.card ul li{margin-bottom:2px;}
+.card ul li::marker{color:#C8880A;}
+.card strong{color:#F5E9C8;}
+
+/* ALERT */
+.alert{border:1px solid rgba(200,136,10,0.25);border-left:3px solid #C8880A;border-radius:4px;padding:14px 18px;font-size:13px;color:#E8D5A0;margin-bottom:24px;background:rgba(200,136,10,0.05);line-height:1.75;}
+.alert.danger{border-left-color:#c05050;border-color:rgba(192,80,80,0.25);background:rgba(192,80,80,0.05);color:#e8c0c0;}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:26px;margin-top:6px;}
+.timeline::before{content:'';position:absolute;left:4px;top:8px;bottom:8px;width:1px;background:linear-gradient(180deg,#C8880A 0%,rgba(200,136,10,0.1) 100%);}
+.t-item{position:relative;margin-bottom:22px;}
+.t-dot{position:absolute;left:-26px;top:4px;width:10px;height:10px;border-radius:50%;background:#C8880A;box-shadow:0 0 6px rgba(200,136,10,0.5);}
+.t-step{font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:#C8880A;text-transform:uppercase;margin-bottom:3px;}
+.t-label{font-size:13.5px;font-weight:500;color:#F5E9C8;margin-bottom:3px;}
+.t-desc{font-size:13px;color:#C4AA78;line-height:1.7;}
+
+/* CONTACT BOX */
+.contact-box{background:rgba(200,136,10,0.04);border:1px solid rgba(200,136,10,0.2);border-radius:10px;padding:24px 28px;margin-top:36px;}
+.contact-title{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:#C8880A;text-transform:uppercase;margin-bottom:18px;}
+.info-row{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #2A2418;}
+.info-row:last-child{border-bottom:none;padding-bottom:0;}
+.info-dot{color:#C8880A;font-size:10px;margin-top:4px;flex-shrink:0;}
+.info-label{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:#C4AA78;text-transform:uppercase;margin-bottom:3px;}
+.info-val{font-size:13px;color:#F5E9C8;}
+
+/* ORNAMENT */
+.ornament{text-align:center;color:#C8880A;font-size:12px;letter-spacing:8px;margin:32px 0;opacity:0.6;}
+
+/* FOOTER */
+.site-footer{background:#0D0B07;border-top:1px solid #2A2418;text-align:center;padding:36px 40px;position:relative;}
+.site-footer::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#C8880A,#FFE87A,#C8880A,transparent);}
+.footer-logo{font-family:'Cinzel',serif;font-size:16px;letter-spacing:7px;background:linear-gradient(135deg,#FFF4B0,#D4A017,#8A5808);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.footer-text{font-size:11px;color:#7A6840;letter-spacing:0.5px;line-height:2;}
+
+@media(max-width:600px){
+  .section{padding:36px 20px;}
+  .hero-strip{padding:30px 20px 26px;}
+  .tab-btn{font-size:8px;padding:14px 8px;letter-spacing:2px;}
+  .card{padding:20px;}
+  .contact-box{padding:18px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="brand-name">ELEVSY</div>
+  <div class="brand-sub">Elevsy Ltd &mdash; United Kingdom &mdash; Legal Policies</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="show('shipping',this)">Shipping</button>
+  <button class="tab-btn" onclick="show('returns',this)">Returns</button>
+  <button class="tab-btn" onclick="show('refund',this)">Refunds</button>
+  <button class="tab-btn" onclick="show('privacy',this)">Privacy</button>
+</div>
+
+<!-- ═══ SHIPPING ═══ -->
+<div id="shipping" class="section active">
+  <span class="sec-tag">01 — Delivery</span>
+  <h2 class="sec-title">Shipping Policy</h2>
+  <p class="sec-intro">Every order is fulfilled with care. Here is everything you need to know about delivery.</p>
+
+  <div class="alert">
+    ◆ &nbsp;We offer <strong>free delivery</strong> on all orders to UK addresses. No hidden charges, no minimum spend.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Order Processing</div>
+    <p>All orders are processed within <strong>2–3 working days</strong> of receiving cleared payment. Orders placed on weekends or UK public holidays will begin processing the next working day.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Estimated Delivery</div>
+    <p>Once your order has been dispatched, estimated delivery is <strong>7–14 working days</strong>. Working days are Monday to Friday, excluding UK public holidays.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Tracking Your Order</div>
+    <p>A tracking number will be issued to you <strong>within 2–3 working days</strong> of your order being confirmed. You may use this reference to monitor your parcel's progress at any time.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Late Deliveries</div>
+    <p>If your order has not arrived within <strong>14 working days</strong> of your confirmed order date, you are entitled to a full refund. Please contact us via WhatsApp and we will resolve the matter promptly.</p>
+  </div>
+
+  <div class="ornament">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+  <div class="contact-box">
+    <div class="contact-title">Shipping Enquiries</div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">WhatsApp</div><div class="info-val">+44 7988 592416</div></div></div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">Company</div><div class="info-val">Elevsy Ltd</div></div></div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">Registered Address</div><div class="info-val">Office 1179, 85 Dunstall Hill, Wolverhampton, WV6 0SR, United Kingdom</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ RETURNS ═══ -->
+<div id="returns" class="section">
+  <span class="sec-tag">02 — Returns</span>
+  <h2 class="sec-title">Return Policy</h2>
+  <p class="sec-intro">We stand behind everything we sell. Returns are accepted where an item does not match its original listing.</p>
+
+  <div class="alert">
+    ◆ &nbsp;Returns are accepted only where the item received is <strong>not as described</strong> in the original listing. Please review all listing details carefully before purchasing.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Eligible Reasons for Return</div>
+    <p>You may return an item if it does not match the description at the time of purchase:</p>
+    <ul>
+      <li>Wrong item received</li>
+      <li>Wrong size, colour, or variant delivered</li>
+      <li>Item significantly different from what was advertised</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Non-Eligible Returns</div>
+    <p>We are unable to accept returns for change of mind, items that accurately match the listing description, or buyer errors such as selecting the incorrect size or variant. All sales meeting the original description are considered final.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How to Return — Step by Step</div>
+    <div class="timeline">
+      <div class="t-item"><div class="t-dot"></div><div class="t-step">Step I</div><div class="t-label">Contact us within 14 days of delivery</div><div class="t-desc">Message us on WhatsApp with your order reference and the reason for your return request.</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-step">Step II</div><div class="t-label">Provide photographic evidence</div><div class="t-desc">Send clear photos showing the discrepancy between the item received and the listing description.</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-step">Step III</div><div class="t-label">We review your request</div><div class="t-desc">We aim to respond within 1–2 working days with a decision and resolution.</div></div>
+      <div class="t-item"><div class="t-dot"></div><div class="t-step">Step IV</div><div class="t-label">Return &amp; resolution</div><div class="t-desc">If approved, we will arrange collection and process a full refund or send a replacement as agreed.</div></div>
+    </div>
+  </div>
+
+  <div class="ornament">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+  <div class="contact-box">
+    <div class="contact-title">Return Enquiries</div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">WhatsApp</div><div class="info-val">+44 7988 592416</div></div></div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">Response Time</div><div class="info-val">1–2 working days</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ REFUND ═══ -->
+<div id="refund" class="section">
+  <span class="sec-tag">03 — Refunds</span>
+  <h2 class="sec-title">Refund Policy</h2>
+  <p class="sec-intro">Your satisfaction is our priority. Eligible refunds are processed swiftly with no unnecessary delays.</p>
+
+  <div class="alert danger">
+    ◆ &nbsp;Refunds are issued only for items that arrive <strong>damaged</strong>, are <strong>not as described</strong>, or fail to arrive within the stated delivery window.
+  </div>
+
+  <div class="card">
+    <div class="card-title">When You Are Eligible for a Full Refund</div>
+    <ul>
+      <li>Item arrives <strong>damaged or broken</strong> upon delivery</li>
+      <li>Item is <strong>significantly not as described</strong> in the listing</li>
+      <li>Item <strong>does not arrive</strong> within 14 working days of order confirmation</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">When Refunds Are Not Issued</div>
+    <p>Refunds will not be provided for change of mind, items that match the listing description, or buyer errors. All other sales are considered final. We encourage buyers to review listings carefully and contact us with any questions before purchasing.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Refund Processing Time</div>
+    <p>Once your refund is approved, it will be returned to your original payment method via <strong>Stripe</strong> within <strong>5–10 business days</strong>, depending on your bank or card provider.</p>
+  </div>
+
+  <div class="alert">
+    ◆ &nbsp;To claim a refund for a damaged item, please send clear photographic evidence via WhatsApp <strong>within 14 days of delivery</strong>.
+  </div>
+
+  <div class="ornament">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+  <div class="contact-box">
+    <div class="contact-title">Refund Enquiries</div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">WhatsApp</div><div class="info-val">+44 7988 592416</div></div></div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">Payment Processor</div><div class="info-val">Stripe — PCI-DSS Compliant</div></div></div>
+  </div>
+</div>
+
+<!-- ═══ PRIVACY ═══ -->
+<div id="privacy" class="section">
+  <span class="sec-tag">04 — Privacy</span>
+  <h2 class="sec-title">Privacy Policy</h2>
+  <p class="sec-intro">We handle your personal data with the same care and precision we apply to every aspect of our business.</p>
+
+  <div class="card">
+    <div class="card-title">Who We Are</div>
+    <p><strong>Elevsy Ltd</strong> is a company registered in England and Wales. We are the data controller responsible for any personal information you provide in connection with your purchase.</p>
+    <p style="margin-top:12px;font-size:12.5px;color:#7A6840;">Registered Address: Office 1179, 85 Dunstall Hill, Wolverhampton, WV6 0SR, United Kingdom</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">What Data We Collect</div>
+    <p>When you place an order, we collect only the information necessary to fulfil it:</p>
+    <ul>
+      <li>Full name</li>
+      <li>Delivery address and postcode</li>
+      <li>Email address</li>
+      <li>Payment information (processed securely via Stripe)</li>
+      <li>Messaging communications (WhatsApp, Marketplace)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How We Use Your Data</div>
+    <p>Your personal data is used solely to process and fulfil your order, provide delivery tracking, and respond to any queries or disputes. We do not sell, rent, or share your data with any third party for marketing purposes.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Payment Security</div>
+    <p>All payments are processed through <strong>Stripe</strong>, a PCI-DSS Level 1 certified payment provider. We do not store your card details at any stage. Your financial information is fully encrypted in transit.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Rights Under UK GDPR</div>
+    <ul>
+      <li>Right to access your personal data</li>
+      <li>Right to correct inaccurate data</li>
+      <li>Right to request deletion of your data</li>
+      <li>Right to restrict or object to processing</li>
+      <li>Right to data portability</li>
+    </ul>
+    <p style="margin-top:14px;">To exercise any of these rights, please contact us via WhatsApp and we will respond within the statutory timeframe.</p>
+  </div>
+
+  <div class="ornament">◆ &nbsp; ◆ &nbsp; ◆</div>
+
+  <div class="contact-box">
+    <div class="contact-title">Privacy &amp; Data Enquiries</div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">WhatsApp</div><div class="info-val">+44 7988 592416</div></div></div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">Company</div><div class="info-val">Elevsy Ltd</div></div></div>
+    <div class="info-row"><span class="info-dot">◆</span><div><div class="info-label">Registered Address</div><div class="info-val">Office 1179, 85 Dunstall Hill, Wolverhampton, WV6 0SR, United Kingdom</div></div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="site-footer">
+  <div class="footer-logo">ELEVSY</div>
+  <p class="footer-text">
+    Elevsy Ltd &nbsp;·&nbsp; Registered in England and Wales<br/>
+    Office 1179, 85 Dunstall Hill, Wolverhampton, WV6 0SR, UK<br/>
+    &copy; 2025 Elevsy Ltd. All rights reserved. &nbsp;·&nbsp; Last updated June 2025
+  </p>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
